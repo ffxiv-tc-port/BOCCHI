@@ -44,6 +44,7 @@ public sealed partial class AutomationControl
         WatchRevive();
 
         WatchConfigWindowToggle();
+        WatchModuleDisabled();
         GuardNavigation();
         if (automator != null)
         {
@@ -352,6 +353,20 @@ public sealed partial class AutomationControl
         Svc.Log.Information($"[BOCCHI][自動化] 開始「{GetName(AutomationKind.IllegalMode)}」（{source}）");
         InvalidateDeathRestoreOnManualStart(AutomationKind.IllegalMode);
         ApplyQuickRestartSkip(source);
+    }
+
+    // 模組「啟用」取消勾選後模組就不再更新：在跑的那一項照使用者停止收掉，不然一直算在跑（WrathCombo 租約、移動互斥都不放）。
+    private void WatchModuleDisabled()
+    {
+        if (mobFarmer is { IsEnabled: false, Farmer.Running: true })
+        {
+            StopOneByUser(AutomationKind.MobFarmer, I18N.T("automation.reason.module_disabled"), true, true);
+        }
+
+        if (treasure is { IsEnabled: false, Hunter.IsRunning: true })
+        {
+            StopOneByUser(AutomationKind.TreasureHunt, I18N.T("automation.reason.module_disabled"), true, true);
+        }
     }
 
     private void OnTerritoryChanged(ushort territory)
