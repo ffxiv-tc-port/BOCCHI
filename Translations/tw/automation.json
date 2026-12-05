@@ -109,7 +109,8 @@
       "combo_started": "[BOCCHI] 已開始組合：{names}",
       "combo_stopped": "[BOCCHI] 已停止組合：{names}",
       "combo_cannot_start": "[BOCCHI] 無法開始組合：{reason}",
-      "combo_nothing_running": "[BOCCHI] 組合裡沒有正在執行的自動化。"
+      "combo_nothing_running": "[BOCCHI] 組合裡沒有正在執行的自動化。",
+      "carrot_chest_given_up": "[BOCCHI] {name}：黃金財寶箱沒有出現或沒開成，放棄這一根，接著跑下一個點（原因見記錄檔）。"
     },
     "skip": {
       "label": "本場略過",
