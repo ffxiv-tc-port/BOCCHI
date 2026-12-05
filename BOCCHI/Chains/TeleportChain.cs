@@ -30,7 +30,10 @@ public class TeleportChain(Aethernet aethernet, Lifestream lifestream, Teleporte
         if (Player.DistanceTo(nearest.Position) >= AethernetData.DISTANCE)
         {
             chain.Then(new PathfindAndMoveToChain(vnav, nearest.Position, TravelSource.NearestShard));
-            chain.Then(_ => lifestream.GetActiveCustomAetheryte() != 0 && Player.DistanceTo(nearest.Position) < AethernetData.DISTANCE);
+            var arrival = new AethernetArrivalWait("走到最近的魔路旁再傳送");
+            var shard = nearest.Position;
+            chain.Then(arrival.Task(() => lifestream.GetActiveCustomAetheryte() != 0 && Player.DistanceTo(shard) < AethernetData.DISTANCE,
+                () => AethernetArrivalWait.Describe(lifestream, shard)));
         }
 
         chain.Then(_ => vnav.Stop());

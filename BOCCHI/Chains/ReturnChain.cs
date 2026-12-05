@@ -98,7 +98,9 @@ public class ReturnChain(TeleporterModule module, ReturnChainConfig config) : Re
             var position = GetAetherytePosition();
 
             chain.Then(new ApproachAethernetChain(vnav, position));
-            chain.Then(_ => lifestream.GetActiveCustomAetheryte() != 0 && Player.DistanceTo(position) <= AethernetData.DISTANCE);
+            var arrival = new AethernetArrivalWait("返回後走到魔路旁");
+            chain.Then(arrival.Task(() => lifestream.GetActiveCustomAetheryte() != 0 && Player.DistanceTo(position) <= AethernetData.DISTANCE,
+                () => AethernetArrivalWait.Describe(lifestream, position)));
             chain.Then(_ => vnav.Stop());
         }
 

@@ -110,7 +110,8 @@
       "combo_stopped": "[BOCCHI] Combo stopped: {names}",
       "combo_cannot_start": "[BOCCHI] Cannot start the combo: {reason}",
       "combo_nothing_running": "[BOCCHI] Nothing in the combo is running.",
-      "carrot_chest_given_up": "[BOCCHI] {name}: the bunny chest did not appear or could not be opened; skipping this one and moving on (see the log)."
+      "carrot_chest_given_up": "[BOCCHI] {name}: the bunny chest did not appear or could not be opened; skipping this one and moving on (see the log).",
+      "aethernet_wait_timeout": "[BOCCHI] Waited over {seconds} seconds to reach the aethernet shard; continuing without it (see the log)."
     },
     "skip": {
       "label": "Skipped",
