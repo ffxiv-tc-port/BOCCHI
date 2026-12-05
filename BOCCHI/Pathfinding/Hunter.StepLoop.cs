@@ -69,9 +69,52 @@ public abstract partial class Hunter
         if (pathfinder == null && Steps.Count <= 0)
         {
             pathfinder = CreatePathfinder();
+            if (pathfinder == null)
+            {
+                WaitForPathfinder();
+                return;
+            }
+
+            pathfinderMissingSince = 0;
         }
 
         MaintainWatcherChain();
+    }
+
+    // 不可以往下走到 MaintainWatcherChain：沒有步驟會被當成「走完全部 0 步」收場。
+    private void WaitForPathfinder()
+    {
+        var now = Environment.TickCount64;
+        var why = PathfinderUnavailableReason ?? "?";
+        if (pathfinderMissingSince == 0)
+        {
+            pathfinderMissingSince = now;
+            Svc.Log.Warning($"[BOCCHI][尋路] 「{AutomationControl.GetName(Kind)}」建不出路線規劃：{why}；{PathfinderWaitMs / 1000} 秒內再試");
+            return;
+        }
+
+        if (now - pathfinderMissingSince < PathfinderWaitMs)
+        {
+            return;
+        }
+
+        pathfinderMissingSince = 0;
+        Svc.Log.Information($"[BOCCHI][尋路] 「{AutomationControl.GetName(Kind)}」{PathfinderWaitMs / 1000} 秒內都建不出路線規劃（{why}），停止巡迴");
+        plugin.Automation.StopKeepingProgress(Kind, I18N.T("automation.reason.no_planner", new Dictionary<string, string> { ["why"] = why }), true);
+    }
+
+    // 例外記下來讓動作鏈照「取消」收場：讓它擲出去的話規劃器狀態不變，下一拍又送一條一樣會失敗的規劃。
+    private T? TryPlan<T>(Func<T> plan) where T : class?
+    {
+        try
+        {
+            return plan();
+        }
+        catch (Exception ex)
+        {
+            planFailure = ex;
+            return null;
+        }
     }
 
     private void MaintainWatcherChain()
@@ -87,6 +130,15 @@ public abstract partial class Hunter
             pathfinder = null;
             Svc.Log.Information($"[BOCCHI][尋路] 「{AutomationControl.GetName(Kind)}」讀不到尋路成本表（原因見上一行 Error），停止巡迴");
             plugin.Automation.StopKeepingProgress(Kind, I18N.T("automation.reason.data_load_failed"), true);
+            return;
+        }
+
+        if (planFailure is { } failure)
+        {
+            planFailure = null;
+            pathfinder = null;
+            Svc.Log.Error(failure, $"[BOCCHI][尋路] 「{AutomationControl.GetName(Kind)}」規劃路線時擲出 {failure.GetType().Name}：{failure.Message}；停止巡迴（進度保留）");
+            plugin.Automation.StopKeepingProgress(Kind, I18N.T("automation.reason.plan_failed"), true);
             return;
         }
 
@@ -116,9 +168,11 @@ public abstract partial class Hunter
                 return Chain.Create("Hunter.Pathfinding")
                     .Then(new TaskManagerTask(() => pathfinder?.State is PathfinderState.FileLoaded or PathfinderState.LoadFailed))
                     .BreakIf(() => pathfinder?.State != PathfinderState.FileLoaded)
-                    .Then(_ => survey = BeginStartLegSurvey(valid, priority))
+                    .Then(_ => survey = TryPlan(() => BeginStartLegSurvey(valid, priority)))
+                    .BreakIf(() => planFailure != null)
                     .Then(_ => survey == null || survey.IsDone(Environment.TickCount64))
-                    .Then(_ => steps = PlanPath(valid, priority, survey))
+                    .Then(_ => steps = TryPlan(() => PlanPath(valid, priority, survey))!)
+                    .BreakIf(() => planFailure != null)
                     .Then(new TaskManagerTask(() => steps!.IsCompleted))
                     .Then(_ => Steps = steps!.Result)
                     .Then(_ =>

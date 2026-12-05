@@ -68,6 +68,8 @@
       "manual_start": "手動開始「{name}」",
       "entered_forked_tower": "進了兩歧塔",
       "data_load_failed": "讀不到尋路成本表（原因見記錄檔）",
+      "no_planner": "建不出路線規劃：{why}",
+      "plan_failed": "規劃路線時出錯（原因見記錄檔）",
       "module_disabled": "在設定視窗取消勾選了模組的「啟用」"
     },
     "resume_blocked": {

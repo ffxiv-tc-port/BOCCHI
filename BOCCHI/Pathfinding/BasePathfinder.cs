@@ -37,7 +37,54 @@ public abstract class BasePathfinder(float returnCost = 300f, float teleportCost
 
     protected abstract uint GetStartingNode(Vector3 start, List<uint> nodes);
 
+    // 規劃擲例外（起點不在成本表、清單是空的）時把狀態退回 FileLoaded：停在 Pathfinding 的話呼叫端永遠等不到下一次規劃。
+    private Task<List<PathfinderStep>> Planning(Func<Task<List<PathfinderStep>>> plan)
+    {
+        try
+        {
+            return plan();
+        }
+        catch
+        {
+            if (State == PathfinderState.Pathfinding)
+            {
+                State = PathfinderState.FileLoaded;
+            }
+
+            throw;
+        }
+    }
+
     public Task<List<PathfinderStep>> FindPath(Vector3 start, List<uint> nodes)
+    {
+        return Planning(() => FindPathCore(start, nodes));
+    }
+
+    /// <inheritdoc cref="FindPathCore(Vector3, List{uint}, IReadOnlyCollection{uint})"/>
+    public Task<List<PathfinderStep>> FindPath(Vector3 start, List<uint> nodes, IReadOnlyCollection<uint> priority)
+    {
+        return Planning(() => FindPathCore(start, nodes, priority));
+    }
+
+    /// <inheritdoc cref="FindPathCore(Vector3, List{uint}, IReadOnlyCollection{uint}, StartLegCosts)"/>
+    public Task<List<PathfinderStep>> FindPath(Vector3 start, List<uint> nodes, IReadOnlyCollection<uint> priority, StartLegCosts startLeg)
+    {
+        return Planning(() => FindPathCore(start, nodes, priority, startLeg));
+    }
+
+    /// <inheritdoc cref="FindPathFromStartLegCore"/>
+    public Task<List<PathfinderStep>> FindPathFromStartLeg(Vector3 start, List<uint> nodes, StartLegCosts startLeg)
+    {
+        return Planning(() => FindPathFromStartLegCore(start, nodes, startLeg));
+    }
+
+    /// <inheritdoc cref="FindPathReversedCore"/>
+    public Task<List<PathfinderStep>> FindPathReversed(Vector3 start, List<uint> nodes, IReadOnlyCollection<uint> priority, StartLegCosts? startLeg)
+    {
+        return Planning(() => FindPathReversedCore(start, nodes, priority, startLeg));
+    }
+
+    private Task<List<PathfinderStep>> FindPathCore(Vector3 start, List<uint> nodes)
     {
         if (State != PathfinderState.FileLoaded)
         {
@@ -66,7 +113,7 @@ public abstract class BasePathfinder(float returnCost = 300f, float teleportCost
     /// 兩段規劃：先從離起點最近的優先點出發排完全部優先點，再從最後一個優先點接著排其餘的點；兩段用同一張成本表。
     /// 沒有優先點、或全部都是優先點時與兩個參數的版本完全相同。
     /// </summary>
-    public Task<List<PathfinderStep>> FindPath(Vector3 start, List<uint> nodes, IReadOnlyCollection<uint> priority)
+    private Task<List<PathfinderStep>> FindPathCore(Vector3 start, List<uint> nodes, IReadOnlyCollection<uint> priority)
     {
         var first = nodes.Where(priority.Contains).ToList();
         if (first.Count == 0 || first.Count == nodes.Count)
@@ -116,7 +163,7 @@ public abstract class BasePathfinder(float returnCost = 300f, float teleportCost
     /// 同三個參數的版本，但第一段（角色目前位置到第一個優先點）與其他段一樣比步行／走到乙太之晶傳送／返回再傳送，
     /// 第一個優先點選「第一段＋排完全部優先點」成本最低的；步行路長取 <paramref name="startLeg"/>。沒有優先點時與兩個參數的版本完全相同。
     /// </summary>
-    public Task<List<PathfinderStep>> FindPath(Vector3 start, List<uint> nodes, IReadOnlyCollection<uint> priority, StartLegCosts startLeg)
+    private Task<List<PathfinderStep>> FindPathCore(Vector3 start, List<uint> nodes, IReadOnlyCollection<uint> priority, StartLegCosts startLeg)
     {
         var first = nodes.FindAll(n => priority.Contains(n));
         if (first.Count == 0)
@@ -180,7 +227,7 @@ public abstract class BasePathfinder(float returnCost = 300f, float teleportCost
     /// 沒有優先點、只巡部分路線時：第一站與走法照四個參數的版本選（候選＝全部要跑的點，比步行／走到乙太之晶傳送／返回再傳送），
     /// 其餘照成本表從第一站排。<paramref name="startLeg"/> 沒量到的點用直線。
     /// </summary>
-    public Task<List<PathfinderStep>> FindPathFromStartLeg(Vector3 start, List<uint> nodes, StartLegCosts startLeg)
+    private Task<List<PathfinderStep>> FindPathFromStartLegCore(Vector3 start, List<uint> nodes, StartLegCosts startLeg)
     {
         if (State != PathfinderState.FileLoaded)
         {
@@ -263,7 +310,7 @@ public abstract class BasePathfinder(float returnCost = 300f, float teleportCost
     /// （null 或沒量那個點＝直接步行）。有優先點：只倒優先點之後的那一段，第一段與正向相同
     /// （<paramref name="startLeg"/> 是 null＝三個參數的版本、否則四個參數的版本）。
     /// </summary>
-    public Task<List<PathfinderStep>> FindPathReversed(Vector3 start, List<uint> nodes, IReadOnlyCollection<uint> priority, StartLegCosts? startLeg)
+    private Task<List<PathfinderStep>> FindPathReversedCore(Vector3 start, List<uint> nodes, IReadOnlyCollection<uint> priority, StartLegCosts? startLeg)
     {
         if (State != PathfinderState.FileLoaded)
         {

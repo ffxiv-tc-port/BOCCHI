@@ -68,6 +68,8 @@
       "manual_start": "started {name} manually",
       "entered_forked_tower": "entered the Forked Tower",
       "data_load_failed": "could not load the pathfinding cost table (see the log)",
+      "no_planner": "could not build the route planner: {why}",
+      "plan_failed": "route planning failed (see the log)",
       "module_disabled": "the module was disabled in the config window"
     },
     "resume_blocked": {

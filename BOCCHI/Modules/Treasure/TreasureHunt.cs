@@ -169,10 +169,11 @@ public partial class TreasureHunt(TreasureModule module) : Hunter(module)
     {
         Treasure.Clear();
 
-        // 版面還沒就緒就放棄這次建路（fail-closed），Hunter.Update() 下一拍會重試。
-        if (!TreasureLayout.TryRead(Treasure, out var why))
+        // 讀不到或對不上內建資料就放棄這次建路（fail-closed）：Hunter 再試一小段時間，還是不行就停下並說原因。
+        if (!TreasureLayout.TryRead(Treasure, out var why) || !TreasureLayout.MatchesBuiltInData(Treasure, out why))
         {
-            Svc.Log.Warning(why);
+            Treasure.Clear();
+            PathfinderUnavailableReason = why;
             return null;
         }
 

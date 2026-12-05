@@ -96,6 +96,15 @@ public abstract partial class Hunter
     // 規劃出來沒有任何點：下一拍直接結束，不再重新規劃。
     private bool routeEmpty;
 
+    // 建不出規劃器時最多再試這麼久，還是不行就停下並說原因（不當成走完）。
+    private const long PathfinderWaitMs = 5000;
+
+    // 第一次建不出規劃器的時刻；0＝目前沒有在等。
+    private long pathfinderMissingSince;
+
+    // 規劃步驟擲出的例外：動作鏈收掉之後由 Update 停下巡迴並寫記錄。
+    private Exception? planFailure;
+
     // 處理器已經跑過至少一次的步驟索引（那一步可能已經在走）；-1＝目前這一步還沒開始。
     private int startedStep = -1;
 
@@ -218,10 +227,13 @@ public abstract partial class Hunter
 
     /// <summary>
     /// 建立這一輪的路徑搜尋器。
-    /// 🔴 可以回 null:原生資料(例如 LayoutWorld 的 ActiveLayout)還沒就緒時,實作要
-    /// fail-closed 放棄而不是硬解參考 null。Update() 在 pathfinder 仍為 null 時會下一拍重試。
+    /// 🔴 可以回 null：原生資料讀不到或對不上時，實作要 fail-closed 放棄（不硬解參考 null），並把原因填進 <see cref="PathfinderUnavailableReason"/>。
+    /// Update() 在 <see cref="PathfinderWaitMs"/> 內每拍重試，還是 null 就停下巡迴並說原因。
     /// </summary>
     protected abstract IPathfinder? CreatePathfinder();
+
+    /// <summary><see cref="CreatePathfinder"/> 回 null 時給記錄與聊天視窗看的原因。</summary>
+    protected string? PathfinderUnavailableReason { get; set; }
 
     protected abstract Func<Chain> GetInteractionChain(IGameObject obj);
 
@@ -438,6 +450,8 @@ public abstract partial class Hunter
         planGate.Reset();
         resumePlan = false;
         routeEmpty = false;
+        pathfinderMissingSince = 0;
+        planFailure = null;
         progress.BeginFresh();
         ledgeClimb.Reset();
         ResetShardStairs();
@@ -472,6 +486,8 @@ public abstract partial class Hunter
         planGate.Reset();
         resumePlan = true;
         routeEmpty = false;
+        pathfinderMissingSince = 0;
+        planFailure = null;
         ledgeClimb.Reset();
         ResetShardStairs();
         SetRange(default);
@@ -528,6 +544,8 @@ public abstract partial class Hunter
         planGate.Reset();
         resumePlan = false;
         routeEmpty = false;
+        pathfinderMissingSince = 0;
+        planFailure = null;
     }
 
     private void ResetYield()
