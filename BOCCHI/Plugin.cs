@@ -10,6 +10,7 @@ using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text;
 using Dalamud.Game.Text.SeStringHandling;
 using Dalamud.Plugin;
+using Dalamud.Plugin.Services;
 using ECommons;
 using ECommons.DalamudServices;
 using Ocelot;
@@ -52,6 +53,10 @@ public sealed class Plugin : OcelotPlugin
 
         SetupLanguage(plugin);
 
+        // 安全監看一定要在 OcelotInitialize 之前訂閱：同一插件的 Framework.Update 只有一層 try，
+        // 模組擲例外會跳過之後訂閱的處理器；排在最前面也讓設定頁勾選的開始檢查先於模組更新。
+        Svc.Framework.Update += OnSafetyUpdate;
+
         OcelotInitialize(OcelotFeature.All);
 
         ChainHelper.Initialize(this);
@@ -71,10 +76,39 @@ public sealed class Plugin : OcelotPlugin
 
     public override void Dispose()
     {
+        Svc.Framework.Update -= OnSafetyUpdate;
+
         // 先於模組與動作鏈收掉：卸載當下還在跑的自動化要先把導航停下來。
         Automation?.Dispose();
         Ledger?.Dispose();
         base.Dispose();
+    }
+
+    // 自己攔例外：讓它往上擲會跳過整個插件這一幀的模組與動作鏈。0＝還沒記過。
+    private long safetyErrorLoggedAt;
+
+    private int safetyErrorsSuppressed;
+
+    private void OnSafetyUpdate(IFramework framework)
+    {
+        try
+        {
+            Automation?.OnFrameworkUpdate(framework);
+        }
+        catch (Exception ex)
+        {
+            var now = Environment.TickCount64;
+            if (safetyErrorLoggedAt != 0 && now - safetyErrorLoggedAt < 10_000)
+            {
+                safetyErrorsSuppressed++;
+                return;
+            }
+
+            Svc.Log.Error(ex, $"[BOCCHI][自動化] 安全監看（倒地／登出自動停、急停排隊、設定頁勾選檢查）擲出例外；模組照常更新"
+                              + (safetyErrorsSuppressed > 0 ? $"（前 10 秒內另有 {safetyErrorsSuppressed} 次沒記）" : string.Empty));
+            safetyErrorLoggedAt = now;
+            safetyErrorsSuppressed = 0;
+        }
     }
 
     private void SetupLanguage(IDalamudPluginInterface plugin)

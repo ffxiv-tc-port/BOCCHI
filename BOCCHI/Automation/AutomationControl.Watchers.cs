@@ -27,8 +27,14 @@ namespace BOCCHI.Automation;
 
 public sealed partial class AutomationControl
 {
-    private void OnFrameworkUpdate(IFramework framework)
+    /// <summary>每幀的安全監看；只由 <see cref="Plugin"/> 在模組與動作鏈之前呼叫（訂閱順序見 Plugin 建構子）。</summary>
+    internal void OnFrameworkUpdate(IFramework framework)
     {
+        if (disposed)
+        {
+            return;
+        }
+
         var external = Interlocked.Exchange(ref pendingExternalStop, null);
         if (external != null)
         {

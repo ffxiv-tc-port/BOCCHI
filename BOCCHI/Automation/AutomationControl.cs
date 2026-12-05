@@ -126,7 +126,6 @@ public sealed partial class AutomationControl : IDisposable
 
         illegalSeenEnabled = automator?.Config.Enabled == true;
 
-        Svc.Framework.Update += OnFrameworkUpdate;
         Svc.ClientState.TerritoryChanged += OnTerritoryChanged;
         Svc.ClientState.Logout += OnLogout;
 
@@ -570,7 +569,6 @@ public sealed partial class AutomationControl : IDisposable
         }
 
         disposed = true;
-        Svc.Framework.Update -= OnFrameworkUpdate;
         Svc.ClientState.TerritoryChanged -= OnTerritoryChanged;
         Svc.ClientState.Logout -= OnLogout;
         PhantomActions.Dispose();
