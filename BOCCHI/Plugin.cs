@@ -122,9 +122,15 @@ public sealed class Plugin : OcelotPlugin
 
     // 先記再分派：分派給模組的那一段只送給這一幀有更新的模組（開箱時整個插件不更新）。
     // 玩家頻道不收：別人把系統訊息原句貼出來，不可以被當成自己的魔尋寶結果或第二處財寶提示。
+    // 島外整段不做：模組只吃島上的訊息，而離島後模組清單停在離島前那一幀，照送會每則都配置並跑正規表示式。
     protected override void OnChatMessage(XivChatType type, int timestamp, ref SeString sender, ref SeString message, ref bool isHandled)
     {
-        if (ZoneData.IsInOccultCrescent() && !PlayerChat.IsPlayerChannel(type))
+        if (!ZoneData.IsInOccultCrescent())
+        {
+            return;
+        }
+
+        if (!PlayerChat.IsPlayerChannel(type))
         {
             var text = message.TextValue;
             var senseBefore = global::BOCCHI.Modules.Treasure.TreasureSenseNotice.Sequence;
