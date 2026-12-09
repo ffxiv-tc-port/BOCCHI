@@ -7,7 +7,9 @@
       "not_in_zone": "目前不在蜃景幻界新月島區域內。"
     },
     "tooltip": {
-      "illegal_mode_compatible": "此選項與非法模式相容，非法模式執行時會一併使用。"
+      "illegal_mode_compatible": "此選項與非法模式相容，非法模式執行時會一併使用。",
+      "experimental": "實驗性功能",
+      "illegal": "可能導致帳號被停權，使用風險自負。"
     },
     "commands": {
       "language_set": "語言已設定為：{code}",
