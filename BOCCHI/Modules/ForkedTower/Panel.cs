@@ -2,6 +2,7 @@ using BOCCHI.Data;
 using BOCCHI.Windows;
 using Dalamud.Bindings.ImGui;
 using Ocelot;
+using TcUiKit;
 
 namespace BOCCHI.Modules.ForkedTower;
 
@@ -22,7 +23,7 @@ public class Panel
         ImGui.EndGroup();
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T("modules.forked_tower.panel.tower_id.tooltip"));
+            TcUi.Tooltip(I18N.T("modules.forked_tower.panel.tower_id.tooltip"));
         }
 
         return true;

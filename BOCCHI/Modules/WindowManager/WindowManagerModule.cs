@@ -9,6 +9,7 @@ using Ocelot;
 using Ocelot.Modules;
 using Ocelot.Ui;
 using Ocelot.Windows;
+using TcUiKit;
 
 namespace BOCCHI.Modules.WindowManager;
 
@@ -176,7 +177,7 @@ public class WindowManagerModule(Plugin _plugin, Config _config) : Module(_plugi
         ImGui.TextColored(OcelotColor.Yellow, T("config.main_order.label"));
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(T("config.main_order.tooltip"));
+            TcUi.Tooltip(T("config.main_order.tooltip"));
         }
 
         ImGui.Indent(16);
@@ -211,7 +212,7 @@ public class WindowManagerModule(Plugin _plugin, Config _config) : Module(_plugi
         ImGui.EndDisabled();
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip(T("config.main_order.reset_tooltip"));
+            TcUi.Tooltip(T("config.main_order.reset_tooltip"));
         }
 
         ImGui.Unindent(16);

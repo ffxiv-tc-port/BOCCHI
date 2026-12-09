@@ -8,6 +8,7 @@ using Dalamud.Bindings.ImGui;
 using Ocelot;
 using Ocelot.Ui;
 using Ocelot.Windows;
+using TcUiKit;
 
 namespace BOCCHI.Windows;
 
@@ -31,7 +32,7 @@ public class MainWindow(Plugin primaryPlugin, Config config) : OcelotMainWindow(
             },
             Icon = FontAwesomeIcon.Stop,
             IconOffset = new Vector2(2, 2),
-            ShowTooltip = () => ImGui.SetTooltip(I18N.T("windows.main.buttons.emergency_stop")),
+            ShowTooltip = () => TcUi.Tooltip(I18N.T("windows.main.buttons.emergency_stop")),
         });
 
         TitleBarButtons.Add(new TitleBarButton
@@ -47,7 +48,7 @@ public class MainWindow(Plugin primaryPlugin, Config config) : OcelotMainWindow(
             },
             Icon = FontAwesomeIcon.Skull,
             IconOffset = new Vector2(2, 2),
-            ShowTooltip = () => ImGui.SetTooltip(I18N.T("windows.main.buttons.toggle_illegal_mode")),
+            ShowTooltip = () => TcUi.Tooltip(I18N.T("windows.main.buttons.toggle_illegal_mode")),
         });
     }
 

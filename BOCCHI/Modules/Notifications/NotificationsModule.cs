@@ -8,6 +8,7 @@ using ECommons.DalamudServices;
 using Ocelot;
 using Ocelot.Modules;
 using Ocelot.Windows;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Notifications;
 
@@ -153,7 +154,7 @@ public class NotificationsModule(Plugin plugin, Config config) : Module(plugin, 
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(T("config.test.tooltip"));
+            TcUi.Tooltip(T("config.test.tooltip"));
         }
 
         if (testResult is { } result)

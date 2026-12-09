@@ -1,5 +1,6 @@
 using System;
 using Dalamud.Bindings.ImGui;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Fates;
 
@@ -54,7 +55,7 @@ public static class PotTimerUi
             ImGui.TextDisabled($"{module.T("panel.pot.next")}?");
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(module.T("panel.pot.tooltip.unknown"));
+                TcUi.Tooltip(module.T("panel.pot.tooltip.unknown"));
             }
         }
 

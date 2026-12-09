@@ -26,6 +26,7 @@ using Ocelot.Chain.ChainEx;
 using Ocelot.IPC;
 using Ocelot.Modules;
 using TextCopy;
+using TcUiKit;
 
 namespace BOCCHI.Pathfinding;
 
@@ -56,7 +57,7 @@ public abstract partial class Hunter
 
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(I18N.T("hunter.export.tooltip"));
+                TcUi.Tooltip(I18N.T("hunter.export.tooltip"));
             }
         }
 
@@ -109,7 +110,7 @@ public abstract partial class Hunter
             ImGui.TextColored(UnknownColor, "?");
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(I18N.T("hunter.range.unknown_tooltip"));
+                TcUi.Tooltip(I18N.T("hunter.range.unknown_tooltip"));
             }
         }
         else
@@ -118,7 +119,7 @@ public abstract partial class Hunter
             MainPanelUi.Labelled(label, rangeText);
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(rangeTooltip);
+                TcUi.Tooltip(rangeTooltip);
             }
         }
 

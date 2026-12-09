@@ -9,6 +9,7 @@ using Ocelot;
 using Ocelot.Config.Attributes;
 using Ocelot.Config.Handlers;
 using Ocelot.Modules;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Automator;
 
@@ -43,7 +44,7 @@ public sealed class PhantomActionAllowListHandler : Handler
         ImGui.TextUnformatted(context.GetLabel());
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T(Key + "tooltip"));
+            TcUi.Tooltip(I18N.T(Key + "tooltip"));
         }
 
         var allowList = (owner.Owner as Module)?.Plugin.Automation?.PhantomActions;
@@ -129,7 +130,7 @@ public sealed class PhantomActionAllowListHandler : Handler
 
                 if (ImGui.IsItemHovered())
                 {
-                    ImGui.SetTooltip(option.Name);
+                    TcUi.Tooltip(option.Name);
                 }
 
                 if (showMarks)
@@ -186,7 +187,7 @@ public sealed class PhantomActionAllowListHandler : Handler
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T(Key + "sync_use_list_tooltip"));
+            TcUi.Tooltip(I18N.T(Key + "sync_use_list_tooltip"));
         }
 
         ImGui.SameLine();
@@ -197,7 +198,7 @@ public sealed class PhantomActionAllowListHandler : Handler
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T(Key + "sync_use_wrath_tooltip"));
+            TcUi.Tooltip(I18N.T(Key + "sync_use_wrath_tooltip"));
         }
     }
 
@@ -254,7 +255,7 @@ public sealed class PhantomActionAllowListHandler : Handler
         ImGui.TextDisabled(I18N.T(Key + "stale", new Dictionary<string, string> { ["count"] = stale.ToString() }));
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(string.Join("\n", allowed.Where(name => !catalog.Contains(name))));
+            TcUi.Tooltip(string.Join("\n", allowed.Where(name => !catalog.Contains(name))));
         }
 
         ImGui.SameLine();

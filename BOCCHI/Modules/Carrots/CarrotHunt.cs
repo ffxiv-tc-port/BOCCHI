@@ -21,6 +21,7 @@ using Ocelot.Chain;
 using Ocelot.Chain.ChainEx;
 using Ocelot.Modules;
 using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Carrots;
 
@@ -70,7 +71,7 @@ public class CarrotHunt(CarrotsModule module) : Hunter(module)
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(module.T("config.repeat_carrot_hunt.tooltip"));
+            TcUi.Tooltip(module.T("config.repeat_carrot_hunt.tooltip"));
         }
 
         ImGui.Unindent(16);

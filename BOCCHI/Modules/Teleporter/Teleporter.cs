@@ -21,6 +21,7 @@ using Ocelot.Chain.ChainEx;
 using Ocelot.IPC;
 using Ocelot;
 using System.Collections.Generic;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Teleporter;
 
@@ -132,7 +133,7 @@ public class Teleporter(TeleporterModule module)
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T("modules.teleporter.tooltip.pathfind_to", new Dictionary<string, string> { ["name"] = name }));
+            TcUi.Tooltip(I18N.T("modules.teleporter.tooltip.pathfind_to", new Dictionary<string, string> { ["name"] = name }));
         }
 
         if (!module.TryGetIPCSubscriber<Lifestream>(out var lifestream) || lifestream == null || !lifestream.IsReady())
@@ -202,15 +203,15 @@ public class Teleporter(TeleporterModule module)
 
         if (!isNearShards)
         {
-            ImGui.SetTooltip(I18N.T("modules.teleporter.tooltip.must_be_near_aetheryte"));
+            TcUi.Tooltip(I18N.T("modules.teleporter.tooltip.must_be_near_aetheryte"));
         }
         else if (isNearCurrentShard)
         {
-            ImGui.SetTooltip(I18N.T("modules.teleporter.tooltip.already_at_aetheryte"));
+            TcUi.Tooltip(I18N.T("modules.teleporter.tooltip.already_at_aetheryte"));
         }
         else
         {
-            ImGui.SetTooltip(I18N.T("modules.teleporter.tooltip.teleport_to", new Dictionary<string, string> { ["name"] = aethernet.ToFriendlyString() }));
+            TcUi.Tooltip(I18N.T("modules.teleporter.tooltip.teleport_to", new Dictionary<string, string> { ["name"] = aethernet.ToFriendlyString() }));
         }
     }
 

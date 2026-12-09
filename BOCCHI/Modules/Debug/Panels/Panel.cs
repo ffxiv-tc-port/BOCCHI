@@ -1,5 +1,6 @@
 using Dalamud.Bindings.ImGui;
 using Ocelot.Ui;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Debug.Panels;
 
@@ -33,7 +34,7 @@ public abstract class Panel
         ImGui.EndDisabled();
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip(HuntDataRegenTooltip);
+            TcUi.Tooltip(HuntDataRegenTooltip);
         }
 
         OcelotUi.Error("Run is disabled: it saves an incomplete table, and node -> aethernet paths are reversed.");

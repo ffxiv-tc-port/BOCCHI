@@ -6,6 +6,7 @@ using BOCCHI.Windows;
 using Dalamud.Bindings.ImGui;
 using ECommons.DalamudServices;
 using Ocelot;
+using TcUiKit;
 
 namespace BOCCHI.Modules.CriticalEncounters;
 
@@ -94,7 +95,7 @@ public sealed class CeFarmPanel
         }
         else if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(module.T("panel.farm.target_tooltip"));
+            TcUi.Tooltip(module.T("panel.farm.target_tooltip"));
         }
 
         MainPanelUi.Gap();
@@ -115,7 +116,7 @@ public sealed class CeFarmPanel
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(module.T("panel.farm.rounds_tooltip"));
+            TcUi.Tooltip(module.T("panel.farm.rounds_tooltip"));
         }
 
         MainPanelUi.Gap();
@@ -128,7 +129,7 @@ public sealed class CeFarmPanel
         {
             var why = farm.ArmBlockText();
             var tip = module.T("panel.farm.arm_tooltip").Replace("{minutes}", config.CeFarmWaitMinutes.ToString());
-            ImGui.SetTooltip(why == null ? tip : tip + "\n\n" + module.T("panel.farm.blocked").Replace("{reason}", why));
+            TcUi.Tooltip(why == null ? tip : tip + "\n\n" + module.T("panel.farm.blocked").Replace("{reason}", why));
         }
     }
 
@@ -139,7 +140,7 @@ public sealed class CeFarmPanel
         ImGui.TextUnformatted(status);
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(module.T("panel.farm.status_tooltip"));
+            TcUi.Tooltip(module.T("panel.farm.status_tooltip"));
         }
 
         ImGui.SameLine();
@@ -152,7 +153,7 @@ public sealed class CeFarmPanel
 
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(module.T("panel.farm.start_tooltip").Replace("{name}", farm.TargetName).Replace("{minutes}", module.Config.CeFarmWaitMinutes.ToString()));
+                TcUi.Tooltip(module.T("panel.farm.start_tooltip").Replace("{name}", farm.TargetName).Replace("{minutes}", module.Config.CeFarmWaitMinutes.ToString()));
             }
 
             ImGui.SameLine();

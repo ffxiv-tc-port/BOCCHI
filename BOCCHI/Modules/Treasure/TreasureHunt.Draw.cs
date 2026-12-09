@@ -24,6 +24,7 @@ using Ocelot.Chain.ChainEx;
 using Ocelot.Modules;
 using NativeTreasure = FFXIVClientStructs.FFXIV.Client.Game.Object.Treasure;
 using ObjectKind = Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Treasure;
 
@@ -44,7 +45,7 @@ public partial class TreasureHunt
         MainPanelUi.Labelled(module.T("panel.hunt.memory.chests"), summaryChests);
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(module.T("panel.hunt.memory.tooltip"));
+            TcUi.Tooltip(module.T("panel.hunt.memory.tooltip"));
         }
 
         MainPanelUi.Gap();
@@ -53,7 +54,7 @@ public partial class TreasureHunt
             MainPanelUi.Labelled(module.T("panel.hunt.memory.visited"), summaryVisited);
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(memory.Participating ? module.T("panel.hunt.memory.participating_tooltip") : module.T("panel.hunt.memory.tooltip"));
+                TcUi.Tooltip(memory.Participating ? module.T("panel.hunt.memory.participating_tooltip") : module.T("panel.hunt.memory.tooltip"));
             }
         }
         else
@@ -64,7 +65,7 @@ public partial class TreasureHunt
             ImGui.TextColored(UnknownColor, "?");
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(module.T("panel.hunt.memory.unknown_tooltip"));
+                TcUi.Tooltip(module.T("panel.hunt.memory.unknown_tooltip"));
             }
         }
 
@@ -77,7 +78,7 @@ public partial class TreasureHunt
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip(module.T("panel.hunt.memory.clear_tooltip"));
+            TcUi.Tooltip(module.T("panel.hunt.memory.clear_tooltip"));
         }
 
         DrawDirection();
@@ -109,7 +110,7 @@ public partial class TreasureHunt
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(carrotTooltip);
+            TcUi.Tooltip(carrotTooltip);
         }
     }
 
@@ -184,7 +185,7 @@ public partial class TreasureHunt
         }
         else if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(menu.PreviewTip);
+            TcUi.Tooltip(menu.PreviewTip);
         }
 
         if (selection != TreasureRouteBoard.All && menu.Board.OtherRouteChests > 0)
@@ -192,7 +193,7 @@ public partial class TreasureHunt
             ImGui.TextUnformatted(menu.Other);
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(menu.OtherTip);
+                TcUi.Tooltip(menu.OtherTip);
             }
         }
     }
@@ -209,7 +210,7 @@ public partial class TreasureHunt
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(menu.AllTip);
+            TcUi.Tooltip(menu.AllTip);
         }
 
         ImGui.Separator();
@@ -239,14 +240,14 @@ public partial class TreasureHunt
 
                 if (ImGui.IsItemHovered())
                 {
-                    ImGui.SetTooltip(menu.Tips[i]);
+                    TcUi.Tooltip(menu.Tips[i]);
                 }
 
                 ImGui.TableNextColumn();
                 ImGui.TextUnformatted(menu.Values[i]);
                 if (ImGui.IsItemHovered())
                 {
-                    ImGui.SetTooltip(menu.Tips[i]);
+                    TcUi.Tooltip(menu.Tips[i]);
                 }
             }
 
@@ -266,7 +267,7 @@ public partial class TreasureHunt
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(menu.OnlyTip);
+            TcUi.Tooltip(menu.OnlyTip);
         }
     }
 
@@ -367,7 +368,7 @@ public partial class TreasureHunt
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T("hunter.direction.tooltip"));
+            TcUi.Tooltip(I18N.T("hunter.direction.tooltip"));
         }
     }
 

@@ -8,6 +8,7 @@ using Dalamud.Interface;
 using ECommons.DalamudServices;
 using ECommons.ImGuiMethods;
 using Ocelot;
+using TcUiKit;
 
 namespace BOCCHI.Automation;
 
@@ -63,7 +64,7 @@ public class AutomationPanel
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T("automation.panel.stop_all_tooltip"));
+            TcUi.Tooltip(I18N.T("automation.panel.stop_all_tooltip"));
         }
 
         ImGui.SameLine();
@@ -110,7 +111,7 @@ public class AutomationPanel
         {
             var names = new Dictionary<string, string> { ["names"] = control.ComboNames() };
             var help = I18N.T(running ? "automation.panel.combo_stop_tooltip" : "automation.panel.combo_start_tooltip", names);
-            ImGui.SetTooltip(enabled ? help : control.ComboWhyNot(status) + "\n\n" + help);
+            TcUi.Tooltip(enabled ? help : control.ComboWhyNot(status) + "\n\n" + help);
         }
     }
 
@@ -126,7 +127,7 @@ public class AutomationPanel
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
             var help = I18N.T("automation.skip.tooltip");
-            ImGui.SetTooltip(canSkip ? help : I18N.T(whyNotKey) + "\n\n" + help);
+            TcUi.Tooltip(canSkip ? help : I18N.T(whyNotKey) + "\n\n" + help);
         }
     }
 
@@ -142,7 +143,7 @@ public class AutomationPanel
         MainPanelUi.Labelled(I18N.T("automation.skip.label"), $"{count}");
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T("automation.skip.list_tooltip", new Dictionary<string, string> { ["names"] = control.SkippedNames() }));
+            TcUi.Tooltip(I18N.T("automation.skip.list_tooltip", new Dictionary<string, string> { ["names"] = control.SkippedNames() }));
         }
 
         ImGui.SameLine();
@@ -153,7 +154,7 @@ public class AutomationPanel
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T("automation.skip.clear_tooltip"));
+            TcUi.Tooltip(I18N.T("automation.skip.clear_tooltip"));
         }
     }
 
@@ -176,7 +177,7 @@ public class AutomationPanel
 
             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             {
-                ImGui.SetTooltip(!canStart ? whyNot
+                TcUi.Tooltip(!canStart ? whyNot
                     : saved ? StartFreshTooltip(hunter!)
                     : I18N.T("generic.label.start"));
             }
@@ -197,7 +198,7 @@ public class AutomationPanel
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip(hunter == null ? I18N.T("generic.label.stop")
+            TcUi.Tooltip(hunter == null ? I18N.T("generic.label.stop")
                 : running ? I18N.T("automation.panel.stop_discard_tooltip")
                 : saved ? I18N.T("automation.panel.abandon_tooltip", new Dictionary<string, string> { ["progress"] = hunter.ProgressText })
                 : I18N.T("generic.label.stop"));
@@ -222,7 +223,7 @@ public class AutomationPanel
             if (ImGui.IsItemHovered())
             {
                 var progress = I18N.T("automation.panel.progress_tooltip", new Dictionary<string, string> { ["progress"] = hunter.ProgressText });
-                ImGui.SetTooltip(hunter.CanResume(out var why) ? progress : AutomationControl.ResumeBlockedText(hunter, why) + "\n" + progress);
+                TcUi.Tooltip(hunter.CanResume(out var why) ? progress : AutomationControl.ResumeBlockedText(hunter, why) + "\n" + progress);
             }
         }
         else
@@ -240,7 +241,7 @@ public class AutomationPanel
             var fullName = AutomationControl.GetName(kind);
             if (!string.Equals(fullName, shortName, StringComparison.Ordinal))
             {
-                ImGui.SetTooltip(fullName);
+                TcUi.Tooltip(fullName);
             }
         }
 
@@ -259,7 +260,7 @@ public class AutomationPanel
 
             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             {
-                ImGui.SetTooltip(I18N.T("automation.panel.pause_tooltip"));
+                TcUi.Tooltip(I18N.T("automation.panel.pause_tooltip"));
             }
 
             return true;
@@ -278,7 +279,7 @@ public class AutomationPanel
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip(canStart ? I18N.T("automation.panel.resume_tooltip", new Dictionary<string, string> { ["progress"] = hunter.ProgressText }) : whyNot);
+            TcUi.Tooltip(canStart ? I18N.T("automation.panel.resume_tooltip", new Dictionary<string, string> { ["progress"] = hunter.ProgressText }) : whyNot);
         }
 
         return true;
@@ -307,7 +308,7 @@ public class AutomationPanel
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip(dead ? I18N.T("automation.blocked.dead") : I18N.T("automation.panel.death_restore_tooltip"));
+            TcUi.Tooltip(dead ? I18N.T("automation.blocked.dead") : I18N.T("automation.panel.death_restore_tooltip"));
         }
 
         ImGui.SameLine();

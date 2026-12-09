@@ -5,6 +5,7 @@ using BOCCHI.Windows;
 using Dalamud.Bindings.ImGui;
 using Ocelot;
 using Ocelot.Ui;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Aggro;
 
@@ -152,7 +153,7 @@ public class Panel
                 .Replace("{gaveway}", counts.GaveWayCount.ToString());
         }
 
-        ImGui.SetTooltip(avoidanceTooltip);
+        TcUi.Tooltip(avoidanceTooltip);
     }
 
     private static string AvoidanceStatusKey(AvoidanceStatus status)
@@ -192,7 +193,7 @@ public class Panel
         ImGui.TextColored(Muted, knowledgeText);
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T("modules.aggro.panel.knowledge.unknown_tooltip"));
+            TcUi.Tooltip(I18N.T("modules.aggro.panel.knowledge.unknown_tooltip"));
         }
     }
 
@@ -221,7 +222,7 @@ public class Panel
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip($"{calibrationText}\n{I18N.T("modules.aggro.panel.calibration.tooltip")}");
+            TcUi.Tooltip($"{calibrationText}\n{I18N.T("modules.aggro.panel.calibration.tooltip")}");
         }
     }
 
@@ -259,7 +260,7 @@ public class Panel
         ImGui.TextUnformatted(countsText);
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T("modules.aggro.panel.counts.tooltip"));
+            TcUi.Tooltip(I18N.T("modules.aggro.panel.counts.tooltip"));
         }
     }
 

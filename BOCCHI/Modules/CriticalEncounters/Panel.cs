@@ -5,6 +5,7 @@ using BOCCHI.Windows;
 using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 using Dalamud.Bindings.ImGui;
 using Ocelot;
+using TcUiKit;
 
 namespace BOCCHI.Modules.CriticalEncounters;
 
@@ -129,7 +130,7 @@ public class Panel
         ImGui.TextColored(OcelotColor.Error, I18N.T("modules.critical_encounters.panel.tower.wip_short"));
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(I18N.T("modules.critical_encounters.panel.tower.wip"));
+            TcUi.Tooltip(I18N.T("modules.critical_encounters.panel.tower.wip"));
         }
 
         MainPanelUi.Gap();
@@ -145,14 +146,14 @@ public class Panel
             MainPanelUi.Labelled(I18N.T("modules.critical_encounters.panel.tower.players_on_platform"), $"{TowerHelper.GetPlayersInTowerZone(TowerHelper.TowerType.Blood)}");
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(I18N.T("modules.critical_encounters.panel.tower.includes_you"));
+                TcUi.Tooltip(I18N.T("modules.critical_encounters.panel.tower.includes_you"));
             }
 
             MainPanelUi.Gap();
             MainPanelUi.Labelled(I18N.T("modules.critical_encounters.panel.tower.players_near_platform"), $"{TowerHelper.GetPlayersNearTowerZone(TowerHelper.TowerType.Blood)}");
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(I18N.T("modules.critical_encounters.panel.tower.includes_you"));
+                TcUi.Tooltip(I18N.T("modules.critical_encounters.panel.tower.includes_you"));
             }
         }
 

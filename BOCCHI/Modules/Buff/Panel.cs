@@ -3,6 +3,7 @@ using BOCCHI.Windows;
 using Dalamud.Interface;
 using ECommons.ImGuiMethods;
 using Dalamud.Bindings.ImGui;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Buff;
 
@@ -23,7 +24,7 @@ public class Panel
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(module.T("panel.button.tooltip"));
+            TcUi.Tooltip(module.T("panel.button.tooltip"));
         }
     }
 }

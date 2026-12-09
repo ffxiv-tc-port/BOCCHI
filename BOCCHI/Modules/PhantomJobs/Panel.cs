@@ -2,6 +2,7 @@ using System;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Ocelot;
+using TcUiKit;
 
 namespace BOCCHI.Modules.PhantomJobs;
 
@@ -105,13 +106,13 @@ public class Panel
 
         if (!PhantomJobLevelingRules.IsLevelable(max))
         {
-            ImGui.SetTooltip(module.T("panel.tooltip.no_max"));
+            TcUi.Tooltip(module.T("panel.tooltip.no_max"));
             return;
         }
 
         if (level > 0 && level < max && PhantomJobTable.ReadExperience(id) is { } exp)
         {
-            ImGui.SetTooltip($"{module.T("panel.tooltip.experience")}{exp}");
+            TcUi.Tooltip($"{module.T("panel.tooltip.experience")}{exp}");
         }
     }
 
@@ -141,7 +142,7 @@ public class Panel
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(module.T("panel.leveling.tooltip"));
+            TcUi.Tooltip(module.T("panel.leveling.tooltip"));
         }
     }
 }

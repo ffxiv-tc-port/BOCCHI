@@ -3,6 +3,7 @@ using System.Numerics;
 using BOCCHI.Enums;
 using Dalamud.Bindings.ImGui;
 using Ocelot;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Treasure;
 
@@ -56,7 +57,7 @@ internal sealed class TreasureSenseRow
         ImGui.EndGroup();
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(tooltip);
+            TcUi.Tooltip(tooltip);
         }
     }
 
