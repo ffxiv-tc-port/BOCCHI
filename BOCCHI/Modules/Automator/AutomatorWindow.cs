@@ -4,6 +4,7 @@ using Dalamud.Interface;
 using Dalamud.Bindings.ImGui;
 using Ocelot;
 using Ocelot.Windows;
+using TcUiKit;
 
 namespace BOCCHI.Modules.Automator;
 
@@ -27,7 +28,7 @@ public class AutomatorWindow(Plugin _plugin, Config _config) : OcelotWindow(_plu
             },
             Icon = FontAwesomeIcon.Skull,
             IconOffset = new Vector2(2, 2),
-            ShowTooltip = () => ImGui.SetTooltip("Toggle Illegal Mode"),
+            ShowTooltip = () => TcUi.Tooltip(I18N.T("modules.automator.buttons.toggle_illegal_mode")),
         });
     }
 
@@ -42,7 +43,7 @@ public class AutomatorWindow(Plugin _plugin, Config _config) : OcelotWindow(_plu
         var automator = Plugin.Modules.GetModule<AutomatorModule>();
         if (!automator.IsEnabled)
         {
-            ImGui.TextUnformatted("Illegal Mode is not enabled.");
+            ImGui.TextUnformatted(I18N.T("modules.automator.panel.not_enabled"));
             return;
         }
 
