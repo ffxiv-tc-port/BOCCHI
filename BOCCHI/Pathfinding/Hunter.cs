@@ -441,17 +441,7 @@ public abstract partial class Hunter
     public void Start()
     {
         running = true;
-        watchedStep = -1;
-        startedStep = -1;
-        moveGuard.Reset();
-        lastSentDestination = null;
-        ResetYield();
-        combatWait.Reset();
-        planGate.Reset();
-        resumePlan = false;
-        routeEmpty = false;
-        pathfinderMissingSince = 0;
-        planFailure = null;
+        ResetStepTracking(false);
         progress.BeginFresh();
         ledgeClimb.Reset();
         ResetShardStairs();
@@ -477,17 +467,7 @@ public abstract partial class Hunter
         }
 
         running = true;
-        watchedStep = -1;
-        startedStep = -1;
-        moveGuard.Reset();
-        lastSentDestination = null;
-        ResetYield();
-        combatWait.Reset();
-        planGate.Reset();
-        resumePlan = true;
-        routeEmpty = false;
-        pathfinderMissingSince = 0;
-        planFailure = null;
+        ResetStepTracking(true);
         ledgeClimb.Reset();
         ResetShardStairs();
         SetRange(default);
@@ -535,6 +515,12 @@ public abstract partial class Hunter
         stepErrorIndex = -1;
         ledgeClimb.Reset();
         ResetShardStairs();
+        ResetStepTracking(false);
+    }
+
+    // 單步追蹤、讓位、等戰鬥、規劃閘門這些「跑的途中」狀態；開始、續跑、重設共用，只差要不要續跑規劃。
+    private void ResetStepTracking(bool resume)
+    {
         watchedStep = -1;
         startedStep = -1;
         moveGuard.Reset();
@@ -542,7 +528,7 @@ public abstract partial class Hunter
         ResetYield();
         combatWait.Reset();
         planGate.Reset();
-        resumePlan = false;
+        resumePlan = resume;
         routeEmpty = false;
         pathfinderMissingSince = 0;
         planFailure = null;
