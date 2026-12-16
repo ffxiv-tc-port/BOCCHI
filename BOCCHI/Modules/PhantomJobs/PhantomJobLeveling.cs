@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using BOCCHI.Automation;
 using BOCCHI.Data;
 using BOCCHI.Modules.StateManager;
 using Dalamud.Game.ClientState.Conditions;
@@ -202,23 +203,7 @@ public sealed class PhantomJobLeveling
             return false;
         }
 
-        var condition = Svc.Condition;
-        if (condition[ConditionFlag.InCombat]
-            || condition[ConditionFlag.Unconscious]
-            || condition[ConditionFlag.Casting]
-            || condition[ConditionFlag.Casting87]
-            || condition[ConditionFlag.Jumping]
-            || condition[ConditionFlag.Jumping61]
-            || condition[ConditionFlag.Occupied]
-            || condition[ConditionFlag.Occupied30]
-            || condition[ConditionFlag.Occupied33]
-            || condition[ConditionFlag.Occupied38]
-            || condition[ConditionFlag.Occupied39]
-            || condition[ConditionFlag.OccupiedInEvent]
-            || condition[ConditionFlag.OccupiedInQuestEvent]
-            || condition[ConditionFlag.OccupiedInCutSceneEvent]
-            || condition[ConditionFlag.BetweenAreas]
-            || condition[ConditionFlag.BetweenAreas51])
+        if (SelfActionConditions.Blocks(false))
         {
             return false;
         }
