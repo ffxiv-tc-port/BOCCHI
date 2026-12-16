@@ -154,23 +154,9 @@ public sealed class ForkedTowerWaitActivity : Activity
     {
     }
 
-    // 同 CriticalEncounter：只用插件自己看到的報名開始，看不到就讓呼叫端從選定算（只會多等）。
     protected override long RegistrationOpenAgeMs(out string unknownReason)
     {
-        if (!source.History.TryGetOpen((ushort)data.Id, out var entry))
-        {
-            unknownReason = "沒有這一場的紀錄";
-            return -1;
-        }
-
-        if (entry.FirstSeenState != DynamicEventState.Register)
-        {
-            unknownReason = "第一次看到時已過了報名";
-            return -1;
-        }
-
-        unknownReason = string.Empty;
-        return Math.Max(0L, (long)(DateTime.UtcNow - entry.FirstSeenUtc).TotalMilliseconds);
+        return source.History.RegistrationOpenAgeMs((ushort)data.Id, out unknownReason);
     }
 
     protected override TaskManagerTask GetPathfindingWatcher(StateManagerModule states)

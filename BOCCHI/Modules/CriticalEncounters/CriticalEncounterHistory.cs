@@ -110,6 +110,28 @@ public sealed class CriticalEncounterHistory
         return open.TryGetValue(id, out entry!);
     }
 
+    /// <summary>
+    /// 這一場報名開始到現在的毫秒數，只用插件自己看到的報名開始（紀錄的「第一次看到」，不早於真正開放）；不知道回 -1 並給原因。
+    /// 刻意不從報名截止時間反推：報名期長度沒有驗證過是固定值，推錯會提早出發；看不到就讓呼叫端從選定算（只會多等）。
+    /// </summary>
+    public long RegistrationOpenAgeMs(ushort id, out string unknownReason)
+    {
+        if (!TryGetOpen(id, out var entry))
+        {
+            unknownReason = "沒有這一場的紀錄";
+            return -1;
+        }
+
+        if (entry.FirstSeenState != DynamicEventState.Register)
+        {
+            unknownReason = "第一次看到時已過了報名";
+            return -1;
+        }
+
+        unknownReason = string.Empty;
+        return Math.Max(0L, (long)(DateTime.UtcNow - entry.FirstSeenUtc).TotalMilliseconds);
+    }
+
     /// <summary>成敗的推論；純函式（離線驗收直接呼叫）。</summary>
     public static CriticalEncounterOutcome Judge(bool sawBattle, bool ended, bool endUnobserved, uint lastSecondsLeft)
     {
